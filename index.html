@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vacation Rental Management Companies Directory - Comparent (Scraped Data)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <span class="logo-text">compa<span class="logo-accent">rent</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="market-leaders.html" class="nav-link">Market Leaders</a>
+      <a href="top100.html" class="nav-link">Top 100</a>
+      <a href="#" class="nav-link">Software</a>
+      <a href="analysis.html" class="nav-link">Analysis</a>
+      <a href="#" class="nav-link nav-pricing">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">Find the perfect manager for your</p>
+    <h1 class="hero-title">
+      <span class="rotating-text">
+        <span class="text-item active">Vacation Rental</span>
+        <span class="text-item">Holiday Rental</span>
+        <span class="text-item">Airbnb Rental</span>
+        <span class="text-item">Short-Term Rental</span>
+      </span>
+    </h1>
+    <p class="hero-desc">Find and compare property managers using real ratings and performance metrics</p>
+    <div class="hero-badge">WORLD'S LARGEST DIRECTORY OF VRMS</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Enter the location to get started" class="search-input" />
+      <button class="search-btn">🔍</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COMPANIES CAROUSEL -->
+<section class="featured-section">
+  <div class="section-container">
+    <h2 class="section-title">Top Rated Companies</h2>
+    <div class="company-carousel" id="carousel">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="section-container">
+    <h2 class="stats-headline">Use high-quality information to choose your next property manager!</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value green">4.68</div>
+        <div class="stat-label">Average Vrbo Rating</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green">$440</div>
+        <div class="stat-label">Average Daily Rate (ADR)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value dark">52%</div>
+        <div class="stat-label">Average Occupancy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value pink">4.96</div>
+        <div class="stat-label">Average Owner Rating</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value orange">17,783</div>
+        <div class="stat-label">Total Google Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green">$81,435</div>
+        <div class="stat-label">Average Gross Booking Revenue / Property</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value dark">90,143</div>
+        <div class="stat-label">Total Vrbo Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value pink">4.72</div>
+        <div class="stat-label">Average Airbnb Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE MARKETS -->
+<section class="markets-section">
+  <div class="section-container">
+    <h2 class="section-title">Browse our Markets</h2>
+    <div class="markets-grid">
+      <a href="#" class="market-card">
+        <div class="market-name">Gulf Shores</div>
+        <div class="market-stats">
+          <span>46,487 Properties</span>
+          <span>$371.55 Avg daily rate</span>
+          <span>44.50% Occupancy</span>
+        </div>
+      </a>
+      <a href="#" class="market-card">
+        <div class="market-name">Smoky Mountains</div>
+        <div class="market-stats">
+          <span>43,880 Properties</span>
+          <span>$431.77 Avg daily rate</span>
+          <span>51.42% Occupancy</span>
+        </div>
+      </a>
+      <a href="#" class="market-card">
+        <div class="market-name">Orlando / Kissimmee</div>
+        <div class="market-stats">
+          <span>45,157 Properties</span>
+          <span>$282.83 Avg daily rate</span>
+          <span>41.87% Occupancy</span>
+        </div>
+      </a>
+      <a href="#" class="market-card">
+        <div class="market-name">Myrtle Beach</div>
+        <div class="market-stats">
+          <span>41,244 Properties</span>
+          <span>$323.54 Avg daily rate</span>
+          <span>32.63% Occupancy</span>
+        </div>
+      </a>
+      <a href="#" class="market-card">
+        <div class="market-name">San Diego</div>
+        <div class="market-stats">
+          <span>50,080 Properties</span>
+          <span>$514.65 Avg daily rate</span>
+          <span>41.62% Occupancy</span>
+        </div>
+      </a>
+      <a href="#" class="market-card">
+        <div class="market-name">Hilton Head Island</div>
+        <div class="market-stats">
+          <span>40,912 Properties</span>
+          <span>$423.50 Avg daily rate</span>
+          <span>38.12% Occupancy</span>
+        </div>
+      </a>
+    </div>
+    <div class="center-btn">
+      <a href="#" class="btn-primary">Browse All Markets</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-container">
+    <h2 class="section-title">Find your next property manager today</h2>
+    <p class="section-desc">Millions of home owners use Comparent to hire professional managers. Browse thousands of top-rated company profiles to find your perfect match.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Search markets</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Compare managers</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">View profile</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">Contact manager</div>
+      </div>
+    </div>
+    <div class="center-btn">
+      <a href="market-leaders.html" class="btn-primary">Get Started Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <div class="section-container">
+    <h2 class="section-title">FAQs</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What is a vacation rental manager?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          A vacation rental manager is a professional or company that oversees the day-to-day operations of short-term rental properties on behalf of property owners. They handle everything from listing creation and marketing to guest communication, cleaning coordination, maintenance, and financial reporting.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What are the benefits of hiring a vacation rental manager?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Hiring a vacation rental manager saves you time and stress while maximizing your rental income. They bring expertise in dynamic pricing, marketing across multiple platforms, guest screening, and 24/7 support — all of which lead to higher occupancy rates and better guest reviews.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What services should I look for when selecting a vacation rental manager?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Key services to look for include: dynamic pricing and revenue management, multi-platform listing (Airbnb, Vrbo, Booking.com), professional photography, guest screening, 24/7 guest support, cleaning and maintenance coordination, and transparent financial reporting.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How much do vacation rental management companies charge?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Management fees typically range from 10% to 30% of gross rental revenue, depending on the level of service, location, and company. Some companies charge flat monthly fees instead of percentages. Always ask about additional fees for setup, maintenance, or owner stays.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does Airbnb property management work?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          A professional Airbnb property manager creates and optimizes your listing, manages pricing, handles all guest communications, coordinates check-ins and cleanings, and ensures your property maintains Superhost status. They act as the primary point of contact for guests while keeping you informed about your property's performance.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <div class="footer-logo">compa<span class="logo-accent">rent</span></div>
+      <p class="footer-desc">Comparent lets you search and compare short-term rental managers from all across the United States.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Market Leaders</h4>
+      <ul class="footer-links">
+        <li><a href="market-leaders.html">Winter 2026</a></li>
+        <li><a href="#">Spring 2025</a></li>
+        <li><a href="#">Summer 2024</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Password Retrieval</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Property Manager Search</a></li>
+        <li><a href="#">Browse Markets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Top Markets</h4>
+      <ul class="footer-links">
+        <li><a href="#">Outer Banks</a></li>
+        <li><a href="#">Smoky Mountains</a></li>
+        <li><a href="#">Gulf Shores Area</a></li>
+        <li><a href="#">Park City</a></li>
+        <li><a href="#">Lake Tahoe</a></li>
+        <li><a href="#">Myrtle Beach</a></li>
+        <li><a href="#">Hilton Head Island</a></li>
+        <li><a href="#">Breckenridge</a></li>
+        <li><a href="#">Scottsdale</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Comparent All Rights Reserved | Privacy Policy | Terms of Use</p>
+    <p class="scrape-note">Data scraped from comparent.com on March 4, 2026</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

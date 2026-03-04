@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Comparent 100 - Largest Vacation Rental Management Companies</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <a href="index.html" style="text-decoration:none;"><span class="logo-text">compa<span class="logo-accent">rent</span></span></a>
+    </div>
+    <div class="nav-links">
+      <a href="market-leaders.html" class="nav-link">Market Leaders</a>
+      <a href="top100.html" class="nav-link" style="background:rgba(255,255,255,0.12);color:#fff;">Top 100</a>
+      <a href="#" class="nav-link">Software</a>
+      <a href="#" class="nav-link">Resources</a>
+      <a href="#" class="nav-link nav-pricing">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <p class="page-hero-subtitle">Annual Ranking</p>
+  <h1 class="page-hero-title">The Comparent 100</h1>
+  <p class="page-hero-count">The Comparent 100 is an annual list of the largest professional vacation rental management companies in North America</p>
+  <div class="hero-stats-row">
+    <div class="hero-stat">
+      <div class="hero-stat-val">109</div>
+      <div class="hero-stat-label">Companies Listed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">172k</div>
+      <div class="hero-stat-label">Properties</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">722k</div>
+      <div class="hero-stat-label">Guest Reviews</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-val">4.4</div>
+      <div class="hero-stat-label">Avg. Review Score</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPTION -->
+<div style="background:#fff;padding:24px;text-align:center;border-bottom:1px solid #eee;">
+  <p style="max-width:800px;margin:0 auto;color:#555;font-size:0.95rem;line-height:1.7;">
+    Using a comprehensive data-driven approach, we've compiled a ranking of the 100 largest vacation rental management companies out of almost 6,000 registered or known managers listed on Comparent.
+    <br><em style="color:#888;font-size:0.85rem;">Data scraped from comparent.com — March 4, 2026</em>
+  </p>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="top100-section">
+  <div class="section-container">
+    <div class="table-wrapper">
+      <div class="table-header">
+        <div>
+          <div class="table-title">The Largest Vacation Rental Management Companies in the U.S. — 2025</div>
+          <div style="font-size:0.8rem;color:#888;margin-top:4px;">109 companies scraped from comparent.com</div>
+        </div>
+        <div class="search-filter">
+          <input type="text" id="searchInput" class="filter-input" placeholder="Search companies..." oninput="filterTable()" />
+          <select id="sortSelect" class="filter-input" style="width:160px;" onchange="sortTable()">
+            <option value="rank">Sort by Rank</option>
+            <option value="properties">Sort by Properties</option>
+            <option value="guestRating">Sort by Guest Rating</option>
+            <option value="founded">Sort by Founded</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="rank-table" id="mainTable">
+          <thead>
+            <tr>
+              <th onclick="sortBy('rank')">Rank</th>
+              <th onclick="sortBy('name')">Company</th>
+              <th onclick="sortBy('properties')">Properties</th>
+              <th onclick="sortBy('founded')">Year Founded</th>
+              <th>Leadership Team</th>
+              <th onclick="sortBy('guestRating')">Guest Ratings</th>
+              <th onclick="sortBy('ownerRating')">Owner's Ratings</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:48px;">
+      <h2 class="section-title">FAQs</h2>
+      <div class="faq-list" style="max-width:100%;">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">What is The Comparent 100? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">The Comparent 100 is an annual ranking of the 100 largest professional vacation rental management companies in North America, compiled using a comprehensive data-driven approach from nearly 6,000 registered managers on Comparent.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">How is the list compiled? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">The list is compiled using data from multiple sources including Airbnb, Vrbo, Google, and direct company submissions. Rankings are primarily based on total number of properties managed, combined with guest review scores and market presence.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">What criteria are used to determine rankings? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">The primary criterion is the total number of properties under management. Secondary factors include geographic market coverage, years in operation, guest satisfaction scores, and owner satisfaction ratings.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">How often is the list published? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">The Comparent 100 is published annually. Previous editions include Spring 2025 and Summer 2024 rankings.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Do companies pay to be included in The Comparent 100? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">No. Companies cannot pay to be included in The Comparent 100. Rankings are determined entirely by objective data-driven criteria. This ensures the list remains an unbiased, trustworthy resource for property owners.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">Are only U.S. companies included? <span class="faq-icon">+</span></div>
+          <div class="faq-answer">The current list focuses primarily on North American companies, though some international operators with significant U.S. presence are included. Comparent plans to expand to international markets in future editions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <div class="footer-logo">compa<span class="logo-accent">rent</span></div>
+      <p class="footer-desc">Comparent lets you search and compare short-term rental managers from all across the United States.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Market Leaders</h4>
+      <ul class="footer-links">
+        <li><a href="market-leaders.html">Winter 2026</a></li>
+        <li><a href="#">Spring 2025</a></li>
+        <li><a href="#">Summer 2024</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Password Retrieval</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Property Manager Search</a></li>
+        <li><a href="#">Browse Markets</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Top Markets</h4>
+      <ul class="footer-links">
+        <li><a href="#">Outer Banks</a></li>
+        <li><a href="#">Smoky Mountains</a></li>
+        <li><a href="#">Gulf Shores Area</a></li>
+        <li><a href="#">Park City</a></li>
+        <li><a href="#">Lake Tahoe</a></li>
+        <li><a href="#">Myrtle Beach</a></li>
+        <li><a href="#">Hilton Head Island</a></li>
+        <li><a href="#">Breckenridge</a></li>
+        <li><a href="#">Scottsdale</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Comparent All Rights Reserved | Privacy Policy | Terms of Use</p>
+    <p class="scrape-note">Data scraped from comparent.com on March 4, 2026</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+let currentData = [...top100Companies];
+let sortField = 'rank';
+let sortAsc = true;
+
+function getInitials(name) {
+  return name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = data.map(c => {
+    const isTop3 = c.rank <= 3;
+    const rankClass = isTop3 ? 'rank-num top3' : 'rank-num';
+    const hqLine = c.hq ? `<div class="company-hq">HQ: ${c.hq}</div>` : '';
+    const subLine = c.subsidiary ? `<div class="subsidiary-tag">${c.subsidiary}</div>` : '';
+    const marketsLine = c.markets ? `<div class="props-markets">In ${c.markets} markets</div>` : '';
+    const foundedLine = c.founded ? `<div class="year-founded">${c.founded}</div><div class="year-age">${2026 - c.founded} Years Old</div>` : '<div class="year-founded">—</div>';
+    const teamLine = c.team ? `<div class="team-size">Team ${c.team}</div>` : '';
+    const guestLine = c.guestRating
+      ? `<div class="guest-rating">★ ${c.guestRating}</div><div class="rating-count">(${c.guestReviews ? c.guestReviews.toLocaleString() : '—'})</div>`
+      : '<div style="color:#ccc">—</div>';
+    const ownerLine = c.ownerRating
+      ? `<div class="owner-rating">♦ ${c.ownerRating}</div><div class="rating-count">(${c.ownerReviews})</div>`
+      : '<div style="color:#ccc">—</div>';
+
+    return `
+      <tr>
+        <td><span class="${rankClass}">${c.rank}</span></td>
+        <td>
+          <div class="company-cell">
+            <div class="company-thumb">${getInitials(c.name)}</div>
+            <div class="company-info">
+              <div class="name">${c.name}</div>
+              ${hqLine}
+              ${subLine}
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="props-num">${c.properties.toLocaleString()}</div>
+          ${marketsLine}
+        </td>
+        <td>${foundedLine}</td>
+        <td>
+          <div class="leader-name">${c.leader || '—'}</div>
+          ${teamLine}
+        </td>
+        <td>${guestLine}</td>
+        <td>${ownerLine}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = top100Companies.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    (c.hq && c.hq.toLowerCase().includes(q)) ||
+    (c.leader && c.leader.toLowerCase().includes(q))
+  );
+  currentData = filtered;
+  renderTable(filtered);
+}
+
+function sortBy(field) {
+  if (sortField === field) sortAsc = !sortAsc;
+  else { sortField = field; sortAsc = true; }
+  const sorted = [...currentData].sort((a, b) => {
+    const va = a[field] || 0;
+    const vb = b[field] || 0;
+    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+  renderTable(sorted);
+}
+
+function sortTable() {
+  const field = document.getElementById('sortSelect').value;
+  sortBy(field);
+}
+
+function toggleFaq(el) {
+  const item = el.parentElement;
+  item.classList.toggle('open');
+}
+
+// Initial render
+renderTable(top100Companies);
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Manager Directory – Comparent</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo-link">
+      <div class="nav-logo"><span class="logo-text">compa<span class="logo-accent">rent</span></span></div>
+    </a>
+    <div class="nav-links">
+      <a href="market-leaders.html" class="nav-link">Market Leaders</a>
+      <a href="top100.html" class="nav-link">Top 100</a>
+      <a href="directory.html" class="nav-link active">Directory</a>
+      <a href="analysis.html" class="nav-link">Analysis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="section-container">
+    <h1 class="page-title">Vacation Rental Management Company Directory</h1>
+    <p class="page-desc">360 companies scraped across 18 major US vacation rental markets. Filter by market, sort by rating, and find the best manager for your property.</p>
+  </div>
+</div>
+
+<!-- FILTERS + TABLE -->
+<section class="directory-section">
+  <div class="section-container">
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Market</label>
+        <select id="marketFilter" onchange="applyFilters()">
+          <option value="">All Markets</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Airbnb Rating</label>
+        <select id="ratingFilter" onchange="applyFilters()">
+          <option value="">Any</option>
+          <option value="4.9">4.9+</option>
+          <option value="4.8">4.8+</option>
+          <option value="4.7">4.7+</option>
+          <option value="4.5">4.5+</option>
+          <option value="4.0">4.0+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select id="sortFilter" onchange="applyFilters()">
+          <option value="airbnb_desc">Airbnb Rating ↓</option>
+          <option value="owner_desc">Owner Rating ↓</option>
+          <option value="properties_desc">Properties ↓</option>
+          <option value="name_asc">Name A–Z</option>
+          <option value="market_asc">Market A–Z</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Search</label>
+        <input type="text" id="searchInput" placeholder="Company name..." oninput="applyFilters()" />
+      </div>
+      <div class="filter-group filter-stats">
+        <span id="resultCount">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Company Cards Grid -->
+    <div class="company-grid" id="companyGrid"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <div class="footer-logo">compa<span class="logo-accent">rent</span></div>
+      <p class="footer-desc">Data scraped from comparent.com — 360 companies across 18 markets.</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Pages</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="directory.html">Directory</a></li>
+        <li><a href="market-leaders.html">Market Leaders</a></li>
+        <li><a href="top100.html">Top 100</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Comparent Replica | Data from comparent.com | Scraped March 2026</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+// Load all_companies data via fetch since it's a JSON file
+let allCompanies = [];
+let filteredCompanies = [];
+let currentPage = 1;
+const PER_PAGE = 24;
+
+fetch('all_companies.json')
+  .then(r => r.json())
+  .then(data => {
+    allCompanies = data;
+    
+    // Populate market filter
+    const markets = [...new Set(data.map(c => c.market))].sort();
+    const marketFilter = document.getElementById('marketFilter');
+    markets.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = m;
+      marketFilter.appendChild(opt);
+    });
+    
+    // Check URL param for market
+    const params = new URLSearchParams(window.location.search);
+    const marketParam = params.get('market');
+    if (marketParam) {
+      // Find matching market
+      const match = markets.find(m => m.toLowerCase().includes(marketParam.toLowerCase()));
+      if (match) marketFilter.value = match;
+    }
+    
+    applyFilters();
+  })
+  .catch(err => {
+    console.error('Failed to load companies:', err);
+    document.getElementById('companyGrid').innerHTML = '<p style="color:red;padding:2rem;">Failed to load company data. Make sure all_companies.json is in the same directory.</p>';
+  });
+
+function applyFilters() {
+  const market = document.getElementById('marketFilter').value;
+  const minRating = parseFloat(document.getElementById('ratingFilter').value) || 0;
+  const sort = document.getElementById('sortFilter').value;
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  
+  filteredCompanies = allCompanies.filter(c => {
+    if (market && c.market !== market) return false;
+    if (minRating && (c.airbnb_rating || 0) < minRating) return false;
+    if (search && !c.name.toLowerCase().includes(search) && !c.headquarters.toLowerCase().includes(search)) return false;
+    return true;
+  });
+  
+  // Sort
+  filteredCompanies.sort((a, b) => {
+    switch (sort) {
+      case 'airbnb_desc': return (b.airbnb_rating || 0) - (a.airbnb_rating || 0);
+      case 'owner_desc': return (b.owner_rating || 0) - (a.owner_rating || 0);
+      case 'properties_desc': return (b.properties_total || 0) - (a.properties_total || 0);
+      case 'name_asc': return a.name.localeCompare(b.name);
+      case 'market_asc': return a.market.localeCompare(b.market);
+      default: return 0;
+    }
+  });
+  
+  currentPage = 1;
+  document.getElementById('resultCount').textContent = `${filteredCompanies.length} companies`;
+  renderPage();
+}
+
+function renderPage() {
+  const start = (currentPage - 1) * PER_PAGE;
+  const end = start + PER_PAGE;
+  const page = filteredCompanies.slice(start, end);
+  
+  const grid = document.getElementById('companyGrid');
+  grid.innerHTML = '';
+  
+  if (page.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#64748b;">No companies match your filters.</div>';
+    return;
+  }
+  
+  page.forEach(c => {
+    const stars = (rating) => {
+      if (!rating) return '';
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5 ? 1 : 0;
+      return '★'.repeat(full) + (half ? '½' : '') + `<span style="font-weight:600;margin-left:2px;">${rating}</span>`;
+    };
+    
+    grid.innerHTML += `
+      <div class="dir-card ${c.sponsored ? 'sponsored' : ''} ${c.verified ? 'verified' : ''}">
+        <div class="dir-card-header">
+          <div class="dir-card-name">${c.name}</div>
+          <div class="dir-card-badges">
+            ${c.verified ? '<span class="badge-verified">✓ VERIFIED</span>' : ''}
+            ${c.sponsored ? '<span class="badge-sponsored">SPONSORED</span>' : ''}
+          </div>
+        </div>
+        <div class="dir-card-market">📍 ${c.market}</div>
+        ${c.headquarters ? `<div class="dir-card-hq">🏢 ${c.headquarters}</div>` : ''}
+        <div class="dir-card-meta">
+          ${c.founded ? `<span>Est. ${c.founded}</span>` : ''}
+          ${c.employees ? `<span>👥 ${c.employees} employees</span>` : ''}
+          ${c.properties_total ? `<span>🏠 ${c.properties_total.toLocaleString()} properties</span>` : ''}
+        </div>
+        <div class="dir-card-ratings">
+          ${c.airbnb_rating ? `<div class="rating-row"><span class="platform-label airbnb-label">Airbnb</span><span class="rating-stars">${c.airbnb_rating}★</span><span class="rating-count">(${c.airbnb_count?.toLocaleString() || 0})</span></div>` : ''}
+          ${c.vrbo_rating ? `<div class="rating-row"><span class="platform-label vrbo-label">Vrbo</span><span class="rating-stars">${c.vrbo_rating}★</span><span class="rating-count">(${c.vrbo_count?.toLocaleString() || 0})</span></div>` : ''}
+          ${c.google_rating ? `<div class="rating-row"><span class="platform-label google-label">Google</span><span class="rating-stars">${c.google_rating}★</span><span class="rating-count">(${c.google_count?.toLocaleString() || 0})</span></div>` : ''}
+          ${c.owner_rating ? `<div class="rating-row"><span class="platform-label owner-label">Owner</span><span class="rating-stars">${c.owner_rating}★</span><span class="rating-count">(${c.owner_rating_count?.toLocaleString() || 0})</span></div>` : ''}
+        </div>
+        ${c.description ? `<div class="dir-card-desc">${c.description.substring(0, 180)}${c.description.length > 180 ? '...' : ''}</div>` : ''}
+      </div>
+    `;
+  });
+  
+  renderPagination();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(filteredCompanies.length / PER_PAGE);
+  const pag = document.getElementById('pagination');
+  pag.innerHTML = '';
+  
+  if (totalPages <= 1) return;
+  
+  const makeBtn = (label, page, disabled = false, active = false) => {
+    const btn = document.createElement('button');
+    btn.textContent = label;
+    btn.className = `pag-btn${active ? ' active' : ''}${disabled ? ' disabled' : ''}`;
+    if (!disabled) btn.onclick = () => { currentPage = page; renderPage(); window.scrollTo(0, 0); };
+    pag.appendChild(btn);
+  };
+  
+  makeBtn('←', currentPage - 1, currentPage === 1);
+  
+  let start = Math.max(1, currentPage - 2);
+  let end = Math.min(totalPages, start + 4);
+  if (end - start < 4) start = Math.max(1, end - 4);
+  
+  if (start > 1) { makeBtn('1', 1); if (start > 2) pag.appendChild(Object.assign(document.createElement('span'), {textContent: '...', className: 'pag-ellipsis'})); }
+  for (let p = start; p <= end; p++) makeBtn(p, p, false, p === currentPage);
+  if (end < totalPages) { if (end < totalPages - 1) pag.appendChild(Object.assign(document.createElement('span'), {textContent: '...', className: 'pag-ellipsis'})); makeBtn(totalPages, totalPages); }
+  
+  makeBtn('→', currentPage + 1, currentPage === totalPages);
+}
+</script>
+</body>
+</html>

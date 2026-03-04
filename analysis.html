@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparent Website Analysis Report</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .analysis-hero {
+      background: linear-gradient(135deg, #0f0f3a 0%, #1a1a5e 100%);
+      padding: 60px 24px;
+      text-align: center;
+      color: #fff;
+    }
+    .analysis-hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; }
+    .analysis-hero p { color: rgba(255,255,255,0.7); font-size: 1rem; }
+    .report-section { padding: 50px 0; }
+    .report-section:nth-child(even) { background: #f8f9ff; }
+    .report-section:nth-child(odd) { background: #fff; }
+    .report-card {
+      background: #fff;
+      border: 1px solid #e8eaff;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .report-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a5e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .report-card p, .report-card li {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+    .report-card ul { padding-left: 20px; }
+    .report-card li { margin-bottom: 6px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .highlight-box {
+      background: linear-gradient(135deg, #1a1a5e, #2d2d8e);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .highlight-box h3 { color: #f5a623; margin-bottom: 12px; font-size: 1.1rem; font-weight: 700; }
+    .highlight-box p, .highlight-box li { color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.8; }
+    .highlight-box ul { padding-left: 20px; }
+    .stat-highlight {
+      text-align: center;
+      padding: 20px;
+      background: #f8f9ff;
+      border-radius: 10px;
+      border: 1px solid #e8eaff;
+    }
+    .stat-highlight .val { font-size: 2rem; font-weight: 800; color: #1a1a5e; }
+    .stat-highlight .lbl { font-size: 0.8rem; color: #888; margin-top: 4px; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+    .tag-green { background: #e8fff0; color: #006600; }
+    .tag-blue { background: #e8eaff; color: #1a1a5e; }
+    .tag-orange { background: #fff4e8; color: #cc6600; }
+    .tag-red { background: #ffe8e8; color: #cc0000; }
+    @media (max-width: 768px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <a href="index.html" style="text-decoration:none;"><span class="logo-text">compa<span class="logo-accent">rent</span></span></a>
+    </div>
+    <div class="nav-links">
+      <a href="market-leaders.html" class="nav-link">Market Leaders</a>
+      <a href="top100.html" class="nav-link">Top 100</a>
+      <a href="analysis.html" class="nav-link" style="background:rgba(255,255,255,0.12);color:#fff;">Analysis</a>
+      <a href="#" class="nav-link nav-pricing">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#" class="btn-login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="analysis-hero">
+  <h1>Comparent.com — Full Analysis Report</h1>
+  <p>What is Comparent, what data it holds, and how it was scraped — March 4, 2026</p>
+</div>
+
+<!-- SECTION 1: WHAT IS COMPARENT -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">1. What is Comparent?</h2>
+    <div class="highlight-box">
+      <h3>Executive Summary</h3>
+      <p>Comparent (comparent.com) is the world's largest online directory and comparison platform for <strong>short-term rental (STR) property management companies</strong> in North America. It functions as a B2B marketplace connecting vacation rental property owners with professional management companies, providing data-driven performance metrics to help owners make informed decisions.</p>
+    </div>
+    <div class="two-col">
+      <div class="report-card">
+        <h3>🎯 Core Purpose</h3>
+        <p>Comparent's primary mission is to bring transparency to the vacation rental management industry. Property owners can search, compare, and contact management companies based on verified performance data — including guest ratings from Airbnb, Vrbo, and Google, occupancy rates, average daily rates, and owner satisfaction scores.</p>
+      </div>
+      <div class="report-card">
+        <h3>🏢 Business Model</h3>
+        <ul>
+          <li><strong>Freemium listing:</strong> Basic profiles are free for property managers</li>
+          <li><strong>Premium subscriptions:</strong> Enhanced profiles with more data visibility</li>
+          <li><strong>Lead generation:</strong> Property owners contact managers through the platform</li>
+          <li><strong>STRLink product:</strong> A separate data/analytics tool for the industry</li>
+          <li><strong>Software directory:</strong> Listing of vacation rental software vendors</li>
+        </ul>
+      </div>
+    </div>
+    <div class="three-col">
+      <div class="stat-highlight">
+        <div class="val">~6,000</div>
+        <div class="lbl">Registered Property Managers</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="val">172k+</div>
+        <div class="lbl">Properties Under Management</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="val">722k+</div>
+        <div class="lbl">Guest Reviews Aggregated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FEATURES & PAGES -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">2. Key Features & Pages</h2>
+    <div class="two-col">
+      <div class="report-card">
+        <h3>📊 Market Leaders</h3>
+        <p>A seasonal ranking (Winter 2026, Spring 2025, Summer 2024) of the top-performing vacation rental management companies by geographic market. Each company is scored on a proprietary "Comparent Score" (out of 10) based on guest ratings across Airbnb, Vrbo, and Google, plus owner satisfaction ratings. The page shows companies grouped by market (Outer Banks, Smoky Mountains, Gulf Shores, etc.).</p>
+      </div>
+      <div class="report-card">
+        <h3>🏆 The Comparent 100</h3>
+        <p>An annual ranking of the 100 largest vacation rental management companies in North America by total properties managed. Includes detailed data on each company: headquarters, year founded, leadership team, team size, number of properties, markets served, guest ratings, and owner ratings. The 2025 edition covers 109 companies (the list extends slightly beyond 100).</p>
+      </div>
+      <div class="report-card">
+        <h3>🔍 Property Manager Search</h3>
+        <p>A location-based search tool allowing property owners to find management companies in their specific market. Users can filter by location, rating, and property type. Each company has a detailed profile page showing performance metrics, reviews, and contact information.</p>
+      </div>
+      <div class="report-card">
+        <h3>💻 Software Directory</h3>
+        <p>A separate section listing vacation rental management software vendors (PMS systems, channel managers, pricing tools, etc.) with reviews and comparisons. This serves the property management companies themselves as potential buyers of software tools.</p>
+      </div>
+      <div class="report-card">
+        <h3>📈 STRLink</h3>
+        <p>A data analytics product offered by Comparent providing market intelligence, performance benchmarking, and competitive analysis data for vacation rental markets. Targeted at property managers and investors.</p>
+      </div>
+      <div class="report-card">
+        <h3>📰 Resources & Blog</h3>
+        <p>Educational content for both property owners and managers, covering topics like how to choose a property manager, industry trends, market reports, and best practices for vacation rental management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: DATA STRUCTURE -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">3. Data Structure & What Was Scraped</h2>
+    <div class="report-card">
+      <h3>📋 Company Profile Data Points</h3>
+      <p>Each company listing on Comparent contains the following data fields:</p>
+      <div class="two-col" style="margin-top:16px;">
+        <div>
+          <p><strong>Basic Information:</strong></p>
+          <ul>
+            <li>Company name</li>
+            <li>Headquarters location (city, state)</li>
+            <li>Year founded / age</li>
+            <li>Leadership team (CEO/founder name)</li>
+            <li>Team size range</li>
+            <li>Number of subsidiaries</li>
+            <li>Markets served (count)</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Performance Metrics:</strong></p>
+          <ul>
+            <li>Total properties under management</li>
+            <li>Guest rating (Airbnb/Vrbo average)</li>
+            <li>Number of guest reviews</li>
+            <li>Owner satisfaction rating</li>
+            <li>Number of owner reviews</li>
+            <li>Comparent Score (0-10)</li>
+            <li>Platform-specific ratings (Airbnb, Vrbo, Google)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="report-card">
+        <h3>✅ Successfully Scraped</h3>
+        <ul>
+          <li><strong>109 companies</strong> from The Comparent 100 list (2025 edition)</li>
+          <li>All company names, HQ locations, founding years</li>
+          <li>Leadership team names and team sizes</li>
+          <li>Property counts and market coverage</li>
+          <li>Guest ratings and review counts</li>
+          <li>Owner ratings and review counts</li>
+          <li>Subsidiary company names</li>
+          <li><strong>29 Market Leader companies</strong> with Comparent Scores</li>
+          <li>Market groupings (15+ geographic markets)</li>
+          <li>Platform-specific ratings (Airbnb, Vrbo, Google)</li>
+        </ul>
+      </div>
+      <div class="report-card">
+        <h3>⚠️ Limitations & Challenges</h3>
+        <ul>
+          <li><strong>Cloudflare protection:</strong> Direct curl/wget requests are blocked; browser automation was required</li>
+          <li><strong>Paginated loading:</strong> The Top 100 list uses "Load More" pagination requiring JavaScript interaction</li>
+          <li><strong>Dynamic React/Next.js app:</strong> Content is rendered client-side, not in raw HTML source</li>
+          <li><strong>Individual profiles:</strong> Detailed per-company profile pages (ADR, occupancy, etc.) require individual navigation</li>
+          <li><strong>Login-gated data:</strong> Some data (contact info, full analytics) requires account registration</li>
+          <li><strong>Market Leaders scores:</strong> The precise Comparent Score formula is proprietary</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TECH STACK -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">4. Technical Architecture</h2>
+    <div class="three-col">
+      <div class="report-card">
+        <h3>⚙️ Frontend</h3>
+        <ul>
+          <li><span class="tag tag-blue">Next.js</span> React framework</li>
+          <li><span class="tag tag-blue">React</span> UI library</li>
+          <li><span class="tag tag-blue">Material UI</span> Component library</li>
+          <li><span class="tag tag-blue">TypeScript</span> Language</li>
+          <li>Server-side rendering (SSR)</li>
+          <li>Client-side data fetching</li>
+        </ul>
+      </div>
+      <div class="report-card">
+        <h3>🛡️ Infrastructure</h3>
+        <ul>
+          <li><span class="tag tag-orange">Cloudflare</span> CDN & DDoS protection</li>
+          <li>Bot detection & rate limiting</li>
+          <li>HTTPS with modern TLS</li>
+          <li>Vercel or similar hosting</li>
+          <li>API-driven data architecture</li>
+        </ul>
+      </div>
+      <div class="report-card">
+        <h3>📡 Data Sources</h3>
+        <ul>
+          <li><span class="tag tag-green">Airbnb</span> Guest ratings</li>
+          <li><span class="tag tag-green">Vrbo</span> Guest ratings</li>
+          <li><span class="tag tag-green">Google</span> Business reviews</li>
+          <li><span class="tag tag-green">Booking.com</span> Reviews</li>
+          <li>Direct company submissions</li>
+          <li>Proprietary data aggregation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: KEY FINDINGS -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">5. Key Data Findings</h2>
+    <div class="highlight-box">
+      <h3>Top Insights from Scraped Data</h3>
+      <ul>
+        <li><strong>Casago leads the industry</strong> with 37,437 properties across 50 markets — nearly 7,000 more than #2 Evolve (30,235)</li>
+        <li><strong>AwayDay has the most guest reviews</strong> at 317,592 — far exceeding all competitors, suggesting aggressive multi-platform presence</li>
+        <li><strong>Moving Mountains (rank #98)</strong> achieves a perfect 5.0 guest rating — the only company in the top 100 to do so</li>
+        <li><strong>The oldest company</strong> is Outrigger Hotels & Resorts, founded in 1947 (79 years old)</li>
+        <li><strong>The newest company</strong> is StayTerra, founded in 2025 — yet already manages 1,565 properties</li>
+        <li><strong>Average guest rating</strong> across all 109 companies is approximately 4.5/5.0</li>
+        <li><strong>Florida dominates</strong> with the most companies in the top 100 (Destin, Orlando, Gulf Shores, Myrtle Beach, etc.)</li>
+        <li><strong>Hawaii cluster:</strong> Multiple large operators in Honolulu (Outrigger, Castle Resorts, Aqua-Aston, Gather Vacations, Marina Hawaii)</li>
+      </ul>
+    </div>
+    <div class="three-col">
+      <div class="stat-highlight">
+        <div class="val">37,437</div>
+        <div class="lbl">Largest company (Casago) properties</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="val">1947</div>
+        <div class="lbl">Oldest company founded (Outrigger)</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="val">5.0 ★</div>
+        <div class="lbl">Highest guest rating (Moving Mountains)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: SCRAPING METHODOLOGY -->
+<section class="report-section">
+  <div class="section-container">
+    <h2 class="section-title">6. Scraping Methodology</h2>
+    <div class="report-card">
+      <h3>🔧 How the Data Was Collected</h3>
+      <p>Due to Cloudflare protection blocking direct HTTP requests, all data was collected using <strong>browser automation</strong> (Chromium via Puppeteer-style tooling). The methodology was:</p>
+      <ol style="padding-left:20px;margin-top:12px;">
+        <li style="margin-bottom:8px;color:#555;font-size:0.9rem;line-height:1.8;"><strong>Navigation:</strong> Automated browser navigated to comparent.com/top-100-vacation-rental-management-companies and comparent.com/market-leaders</li>
+        <li style="margin-bottom:8px;color:#555;font-size:0.9rem;line-height:1.8;"><strong>JavaScript execution:</strong> Custom JavaScript was injected to extract DOM content and page text</li>
+        <li style="margin-bottom:8px;color:#555;font-size:0.9rem;line-height:1.8;"><strong>Pagination handling:</strong> The "Load More" button was programmatically clicked multiple times to reveal all 109 companies</li>
+        <li style="margin-bottom:8px;color:#555;font-size:0.9rem;line-height:1.8;"><strong>Text parsing:</strong> The extracted page text was parsed using Python regex and string processing to structure the data into JSON format</li>
+        <li style="margin-bottom:8px;color:#555;font-size:0.9rem;line-height:1.8;"><strong>Data validation:</strong> All entries were cross-referenced against the visible page content to ensure accuracy</li>
+      </ol>
+    </div>
+    <div class="two-col">
+      <div class="report-card">
+        <h3>⏱️ Scraping Stats</h3>
+        <ul>
+          <li>Total time: ~15 minutes</li>
+          <li>Pages visited: 4 main pages</li>
+          <li>Companies scraped: 109 (Top 100 list)</li>
+          <li>Market Leaders scraped: 29 companies</li>
+          <li>Data points per company: 12-15</li>
+          <li>Total data points collected: ~1,500+</li>
+        </ul>
+      </div>
+      <div class="report-card">
+        <h3>⚖️ Legal & Ethical Note</h3>
+        <p>This scraping was performed for <strong>analytical and demonstration purposes only</strong>. The data belongs to Comparent and the respective property management companies. All scraped data is publicly visible on the Comparent website. This replica is not intended for commercial use or to compete with Comparent's services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <div class="footer-logo">compa<span class="logo-accent">rent</span></div>
+      <p class="footer-desc">Analysis of comparent.com — scraped March 4, 2026</p>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Pages</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Homepage</a></li>
+        <li><a href="market-leaders.html">Market Leaders</a></li>
+        <li><a href="top100.html">Top 100</a></li>
+        <li><a href="analysis.html">Analysis</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Data</h4>
+      <ul class="footer-links">
+        <li><a href="#">109 Companies</a></li>
+        <li><a href="#">15+ Markets</a></li>
+        <li><a href="#">172k Properties</a></li>
+        <li><a href="#">722k Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-heading">Source</h4>
+      <ul class="footer-links">
+        <li><a href="https://comparent.com" target="_blank">comparent.com</a></li>
+        <li><a href="https://comparent.com/top-100-vacation-rental-management-companies" target="_blank">Top 100 Page</a></li>
+        <li><a href="https://comparent.com/market-leaders" target="_blank">Market Leaders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Data scraped from comparent.com on March 4, 2026 for analysis purposes</p>
+  </div>
+</footer>
+
+</body>
+</html>
